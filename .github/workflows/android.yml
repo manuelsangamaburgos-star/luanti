@@ -28,6 +28,7 @@ on:
       - 'po/**.po'
       - 'android/**'
       - '.github/workflows/android.yml'
+  workflow_dispatch:
 
 jobs:
   build:
@@ -49,6 +50,19 @@ jobs:
     - name: Build APKs with Gradle
       # "assemblerelease" is very fast after "bundlerelease".
       run: cd android; ./gradlew assemblerelease
+    - name: Sign APKs (debug key)
+      run: |
+        set -euo pipefail
+        SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+        BT="$(ls -d "$SDK"/build-tools/* | sort -V | tail -1)"
+        for abi in armeabi-v7a arm64-v8a x86 x86_64; do
+          in="android/app/build/outputs/apk/release/app-${abi}-release-unsigned.apk"
+          aligned="android/app/build/outputs/apk/release/app-${abi}-release-aligned.apk"
+          out="android/app/build/outputs/apk/release/app-${abi}-release-signed.apk"
+          "$BT/zipalign" -f 4 "$in" "$aligned"
+          "$BT/apksigner" sign --key .github/android-debug-key.pem --cert .github/android-debug-cert.pem \
+            --out "$out" "$aligned"
+        done
     - name: Save AAB artifact
       uses: actions/upload-artifact@v7
       with:
@@ -58,19 +72,19 @@ jobs:
       uses: actions/upload-artifact@v7
       with:
         name: Luanti-armeabi-v7a.apk
-        path: android/app/build/outputs/apk/release/app-armeabi-v7a-release-unsigned.apk
+        path: android/app/build/outputs/apk/release/app-armeabi-v7a-release-signed.apk
     - name: Save arm64 artifact
       uses: actions/upload-artifact@v7
       with:
         name: Luanti-arm64-v8a.apk
-        path: android/app/build/outputs/apk/release/app-arm64-v8a-release-unsigned.apk
+        path: android/app/build/outputs/apk/release/app-arm64-v8a-release-signed.apk
     - name: Save x86 artifact
       uses: actions/upload-artifact@v7
       with:
         name: Luanti-x86.apk
-        path: android/app/build/outputs/apk/release/app-x86-release-unsigned.apk
+        path: android/app/build/outputs/apk/release/app-x86-release-signed.apk
     - name: Save x86_64 artifact
       uses: actions/upload-artifact@v7
       with:
         name: Luanti-x86_64.apk
-        path: android/app/build/outputs/apk/release/app-x86_64-release-unsigned.apk
+        path: android/app/build/outputs/apk/release/app-x86_64-release-signed.apk
