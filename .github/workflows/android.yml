@@ -60,8 +60,8 @@ jobs:
           aligned="android/app/build/outputs/apk/release/app-${abi}-release-aligned.apk"
           out="android/app/build/outputs/apk/release/app-${abi}-release-signed.apk"
           "$BT/zipalign" -f 4 "$in" "$aligned"
-          "$BT/apksigner" sign --key .github/android-debug-key.pem --cert .github/android-debug-cert.pem \
-            --out "$out" "$aligned"
+          "$BT/apksigner" sign --ks .github/android-debug.p12 --ks-key-alias androiddebugkey \
+            --ks-pass pass:android --out "$out" "$aligned"
         done
     - name: Save AAB artifact
       uses: actions/upload-artifact@v7
