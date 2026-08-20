@@ -112,7 +112,7 @@ void set_default_settings()
 	settings->setDefault("screenshot_path", "screenshots");
 	settings->setDefault("screenshot_format", "png");
 	settings->setDefault("screenshot_quality", "0");
-	settings->setDefault("client_unload_unused_data_timeout", "600");
+	settings->setDefault("client_unload_unused_data_timeout", "120");
 	settings->setDefault("client_mapblock_limit", "7500"); // about 120 MB
 	settings->setDefault("enable_build_where_you_stand", "false");
 	settings->setDefault("curl_timeout", "20000");
@@ -320,30 +320,30 @@ void set_default_settings()
 	settings->setDefault("post_processing_texture_bits", "10");
 	settings->setDefault("directional_colored_fog", "true");
 	settings->setDefault("inventory_items_animations", "false");
-	settings->setDefault("mip_map", "false");
+	settings->setDefault("mip_map", "true");
 	settings->setDefault("bilinear_filter", "false");
-	settings->setDefault("trilinear_filter", "false");
-	settings->setDefault("anisotropic_filter", "false");
-	settings->setDefault("tone_mapping", "false");
-	settings->setDefault("enable_waving_water", "false");
+	settings->setDefault("trilinear_filter", "true");
+	settings->setDefault("anisotropic_filter", "true");
+	settings->setDefault("tone_mapping", "true");
+	settings->setDefault("enable_waving_water", "true");
 	settings->setDefault("water_wave_height", "1.0");
 	settings->setDefault("water_wave_length", "20.0");
 	settings->setDefault("water_wave_speed", "5.0");
-	settings->setDefault("enable_waving_leaves", "false");
-	settings->setDefault("enable_waving_plants", "false");
+	settings->setDefault("enable_waving_leaves", "true");
+	settings->setDefault("enable_waving_plants", "true");
 	settings->setDefault("exposure_compensation", "0.0");
-	settings->setDefault("enable_auto_exposure", "false");
+	settings->setDefault("enable_auto_exposure", "true");
 	settings->setDefault("debanding", "true");
 	settings->setDefault("antialiasing", "none");
-	settings->setDefault("fxaa", "false");
-	settings->setDefault("enable_bloom", "false");
+	settings->setDefault("fxaa", "true");
+	settings->setDefault("enable_bloom", "true");
 	settings->setDefault("enable_bloom_debug", "false");
-	settings->setDefault("enable_volumetric_lighting", "false");
+	settings->setDefault("enable_volumetric_lighting", "true");
 	settings->setDefault("enable_water_reflections", "false");
-	settings->setDefault("enable_translucent_foliage", "false");
+	settings->setDefault("enable_translucent_foliage", "true");
 
 	// Effects Shadows
-	settings->setDefault("enable_dynamic_shadows", "false");
+	settings->setDefault("enable_dynamic_shadows", "true");
 	settings->setDefault("shadow_strength_gamma", "1.0");
 	settings->setDefault("shadow_poisson_filter", "true");
 	settings->setDefault("shadow_update_frames", "16");
@@ -359,7 +359,7 @@ void set_default_settings()
 	// equivalent to "Low" preset
 	settings->setDefault("shadow_map_max_distance", "93.0");
 	settings->setDefault("shadow_map_texture_size", "1024");
-	settings->setDefault("shadow_filters", "0");
+	settings->setDefault("shadow_filters", "1");
 #endif
 	settings->setDefault("shadow_map_texture_32bit", "true");
 	settings->setDefault("shadow_map_color", "false");
@@ -485,7 +485,7 @@ void set_default_settings()
 	settings->setDefault("max_clearobjects_extra_loaded_blocks", "4096");
 	settings->setDefault("time_speed", "72");
 	settings->setDefault("world_start_time", "6125");
-	settings->setDefault("server_unload_unused_data_timeout", "29");
+	settings->setDefault("server_unload_unused_data_timeout", "20");
 	settings->setDefault("max_objects_per_block", "256");
 	settings->setDefault("server_map_save_interval", "5.3");
 	settings->setDefault("chat_message_max_size", "500");
@@ -569,7 +569,7 @@ void set_default_settings()
 	settings->setDefault("screen_w", "0");
 	settings->setDefault("screen_h", "0");
 	settings->setDefault("performance_tradeoffs", "true");
-	settings->setDefault("max_simultaneous_block_sends_per_client", "10");
+	settings->setDefault("max_simultaneous_block_sends_per_client", "20");
 	settings->setDefault("emergequeue_limit_diskonly", "16");
 	settings->setDefault("emergequeue_limit_generate", "16");
 	settings->setDefault("max_block_generate_distance", "5");
